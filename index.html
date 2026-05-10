@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amma — From Keshika 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#c8616e;--rose-light:#f2c4c8;--rose-pale:#fdf0f1;
+  --gold:#c9a96e;--gold-light:#f0dfc0;--cream:#fefaf6;
+  --dark:#2a1018;--muted:#8a5a62;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a080c}
+
+/* ── PETALS ── */
+#petal-canvas{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-50px;animation:petalFall linear infinite;will-change:transform}
+@keyframes petalFall{
+  0%  {transform:translateY(0) rotate(0deg) translateX(0);opacity:0}
+  8%  {opacity:1}92%{opacity:.7}
+  100%{transform:translateY(106vh) rotate(540deg) translateX(40px);opacity:0}
+}
+.heart-float{position:absolute;bottom:-30px;animation:heartRise linear infinite;opacity:0;will-change:transform}
+@keyframes heartRise{
+  0%  {transform:translateY(0) scale(.7);opacity:0}
+  10% {opacity:.85}90%{opacity:.25}
+  100%{transform:translateY(-106vh) scale(1.1);opacity:0}
+}
+
+/* ════ PAGE 1 ════ */
+#page1{
+  position:fixed;inset:0;z-index:20;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 60%,#3d0d18 0%,#1a080c 65%);
+  cursor:pointer;
+}
+.deco{position:absolute;opacity:.18;animation:decoFloat ease-in-out infinite alternate}
+@keyframes decoFloat{0%{transform:translateY(0) rotate(-8deg)}100%{transform:translateY(-14px) rotate(8deg)}}
+
+.env-wrap{
+  position:relative;width:160px;height:120px;margin-bottom:32px;
+  animation:envSway 4s ease-in-out infinite;
+  filter:drop-shadow(0 20px 40px rgba(200,80,100,.4));
+}
+@keyframes envSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-8px)}}
+.env-body{width:160px;height:110px;background:linear-gradient(160deg,#f7e0e4,#eec8cc);border-radius:8px 8px 12px 12px;position:absolute;bottom:0;border:1px solid rgba(200,97,110,.3)}
+.env-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-top:68px solid #e8b0b6}
+.env-flap-btm{position:absolute;bottom:0;left:0;width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:58px solid #dfa0a8}
+.env-heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-40%);font-size:36px;animation:hbeat 1.4s ease-in-out infinite}
+@keyframes hbeat{0%,100%{transform:translate(-50%,-40%) scale(1)}14%{transform:translate(-50%,-40%) scale(1.18)}28%{transform:translate(-50%,-40%) scale(1)}}
+.tap-txt{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:rgba(240,200,210,.5);animation:tapBlink 2.2s ease-in-out infinite}
+@keyframes tapBlink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ════ COUNTDOWN ════ */
+#countdown{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#3d0d18,#1a080c)}
+#count-num{font-family:'Great Vibes',cursive;font-size:clamp(160px,28vw,240px);color:#fff;text-shadow:0 0 60px rgba(200,97,110,.9),0 0 120px rgba(200,97,110,.4);animation:cntIn .5s cubic-bezier(.175,.885,.32,1.275) forwards;line-height:1}
+@keyframes cntIn{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.cnt-out{animation:cntOut .35s ease-in forwards!important}
+@keyframes cntOut{to{transform:scale(2.8);opacity:0}}
+
+/* ════ REVEAL ════ */
+#reveal{position:fixed;inset:0;z-index:35;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#3d0d18,#1a080c);text-align:center;padding:24px}
+.rv{opacity:0;animation:rvIn 1s ease forwards}
+@keyframes rvIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.rv-sub{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:clamp(11px,2vw,14px);letter-spacing:7px;text-transform:uppercase;color:rgba(240,190,200,.7);animation-delay:.1s}
+.rv-main{font-family:'Great Vibes',cursive;font-size:clamp(46px,11vw,90px);background:linear-gradient(135deg,#f2c4c8,#e8908a,#c9a96e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.15;margin:18px 0;animation-delay:.6s}
+.rv-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,3.5vw,24px);color:rgba(242,196,200,.85);animation-delay:1.3s;letter-spacing:1px}
+.rv-btn{margin-top:44px;padding:14px 44px;background:transparent;border:1px solid rgba(200,97,110,.5);border-radius:50px;font-family:'Josefin Sans',sans-serif;font-weight:300;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:rgba(240,200,210,.85);cursor:pointer;opacity:0;animation:rvIn .8s ease 2.1s forwards;transition:all .3s}
+.rv-btn:hover{background:rgba(200,97,110,.2);border-color:var(--rose);color:#fff;transform:scale(1.04)}
+
+/* ════ PAGE 2 ════ */
+#page2{position:fixed;inset:0;z-index:10;display:none;overflow-y:auto;overflow-x:hidden;background:var(--cream);scroll-behavior:smooth}
+#page2.show{display:block}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(170deg,#fbecee,#fdf5f0,#fcf0f5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.music-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(200,97,110,.08);border:1px solid rgba(200,97,110,.2);border-radius:50px;padding:9px 22px;font-family:'Josefin Sans',sans-serif;font-weight:300;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:40px;animation:pillGlow 3s ease-in-out infinite}
+@keyframes pillGlow{0%,100%{box-shadow:0 0 0 0 rgba(200,97,110,.2)}50%{box-shadow:0 0 0 12px rgba(200,97,110,0)}}
+.note{display:inline-block;animation:noteDance .9s ease-in-out infinite alternate}
+@keyframes noteDance{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-5px) rotate(5deg)}}
+.hero-eyebrow{font-family:'Josefin Sans',sans-serif;font-weight:300;font-size:11px;letter-spacing:7px;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.hero-name{font-family:'Great Vibes',cursive;font-size:clamp(64px,15vw,130px);background:linear-gradient(140deg,#b8474e,#c8616e,#c9a96e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;margin-bottom:10px}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,3vw,22px);color:var(--muted);max-width:500px;line-height:1.8;margin-bottom:52px}
+.hdiv{display:flex;align-items:center;gap:18px;width:100%;max-width:360px;margin:0 auto 52px;color:var(--rose-light)}
+.hline{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--rose-light),transparent)}
+
+/* ════ GALLERY ════ */
+.gallery-section{padding:80px 28px;background:linear-gradient(180deg,#fdf5f0,#fdf0f4)}
+.sec-label{font-family:'Josefin Sans',sans-serif;font-weight:300;font-size:11px;letter-spacing:7px;text-transform:uppercase;color:var(--rose);text-align:center;margin-bottom:10px}
+.sec-title{font-family:'Great Vibes',cursive;font-size:clamp(36px,8vw,64px);color:var(--dark);text-align:center;margin-bottom:12px}
+.grid-hint{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(138,90,98,.4);text-align:center;margin-bottom:40px;line-height:1.8}
+
+/* ── 3-col photo grid ── */
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  max-width:960px;
+  margin:0 auto;
+}
+
+/* ── SIZE CLASSES — edit each photo's class in HTML ── */
+/* size="normal" = default square */
+.p-item{aspect-ratio:1/1;position:relative;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 4px 20px rgba(200,97,110,.1);transition:transform .32s ease,box-shadow .32s ease;background:linear-gradient(135deg,var(--rose-light),var(--gold-light))}
+.p-item:hover{transform:scale(1.03);box-shadow:0 12px 36px rgba(200,97,110,.22)}
+
+/* size="wide"   = spans 2 cols, landscape ratio */
+.p-item[size="wide"]{grid-column:span 2;aspect-ratio:16/8}
+/* size="tall"   = spans 2 rows, portrait ratio */
+.p-item[size="tall"]{grid-row:span 2;aspect-ratio:3/5}
+
+/* ── The actual image — fills the tile completely ── */
+.p-item img{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  transition:transform .45s ease;
+}
+.p-item:hover img{transform:scale(1.07)}
+
+/* ── Placeholder (shows when image file is missing) ── */
+.p-ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;
+  background:linear-gradient(135deg,#f5d5d8,#f0dfc0);
+  pointer-events:none;
+}
+.p-ph .ico{font-size:30px;opacity:.4}
+.p-ph .lbl{font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(160,80,90,.55)}
+.p-ph .hint{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;color:rgba(160,80,90,.4)}
+
+/* ── Caption overlay on hover ── */
+.p-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,16,24,.65) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:14px 16px;pointer-events:none}
+.p-item:hover .p-ov{opacity:1}
+.p-cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:#fff;letter-spacing:.4px}
+
+/* ════ LIGHTBOX ════ */
+#lightbox{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(10,2,6,.95);
+  display:none;
+  align-items:center;justify-content:center;
+  flex-direction:column;
+}
+#lightbox.open{display:flex}
+
+#lb-img{
+  max-width:90vw;
+  max-height:82vh;
+  object-fit:contain;
+  border-radius:10px;
+  display:none;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);
+}
+#lb-img.show{
+  display:block;
+  animation:lbIn .3s ease;
+}
+@keyframes lbIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+
+#lb-ph{
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;
+  width:min(80vw,480px);height:min(65vh,340px);
+  border-radius:10px;
+  background:linear-gradient(135deg,#f5d5d8,#f0dfc0);
+}
+#lb-ph.show{display:flex;animation:lbIn .3s ease}
+#lb-ph span:first-child{font-size:48px;opacity:.4}
+#lb-ph span:last-child{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--muted);text-align:center;padding:0 20px}
+
+.lb-close{position:fixed;top:18px;right:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:1000}
+.lb-close:hover{background:rgba(255,255,255,.18);transform:scale(1.1)}
+
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;width:50px;height:50px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:1000}
+.lb-nav:hover{background:rgba(255,255,255,.18);transform:translateY(-50%) scale(1.08)}
+#lb-prev{left:16px}
+#lb-next{right:16px}
+
+#lb-cap{margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.6);letter-spacing:.5px;background:rgba(0,0,0,.3);padding:6px 20px;border-radius:20px}
+
+/* ════ MESSAGE ════ */
+.msg-section{padding:90px 32px;background:linear-gradient(170deg,#fdf0f4,#fdf8f2);text-align:center}
+.msg-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,3.5vw,26px);color:var(--dark);line-height:1.9;max-width:640px;margin:0 auto 48px;position:relative;padding:0 36px}
+.msg-quote::before,.msg-quote::after{font-family:'Great Vibes',cursive;font-size:80px;color:var(--rose-light);position:absolute;line-height:0}
+.msg-quote::before{content:'\201C';top:36px;left:0}
+.msg-quote::after{content:'\201D';bottom:-14px;right:0}
+.sign-line{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sign-name{font-family:'Great Vibes',cursive;font-size:clamp(38px,8vw,64px);color:var(--rose)}
+
+/* ════ FOOTER ════ */
+footer{background:var(--dark);padding:60px 24px 48px;text-align:center}
+.f-flowers{font-size:40px;display:block;margin-bottom:20px;animation:fSway 5s ease-in-out infinite}
+@keyframes fSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.f-words{font-family:'Great Vibes',cursive;font-size:clamp(28px,6vw,48px);color:var(--gold-light);margin-bottom:10px}
+.f-sub{font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:rgba(240,200,210,.35)}
+
+/* MUSIC BTN */
+#mBtn{position:fixed;bottom:28px;right:28px;z-index:100;width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--rose),#a84050);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 24px rgba(200,97,110,.45);transition:transform .25s;display:none;align-items:center;justify-content:center}
+#mBtn:hover{transform:scale(1.1)}
+#mBtn.on{animation:mPulse 2s ease-in-out infinite}
+@keyframes mPulse{0%,100%{box-shadow:0 6px 24px rgba(200,97,110,.45)}50%{box-shadow:0 6px 32px rgba(200,97,110,.8),0 0 0 10px rgba(200,97,110,.1)}}
+
+/* scroll reveal */
+.sr{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.sr.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:640px){
+  .photo-grid{grid-template-columns:repeat(2,1fr)}
+  .p-item[size="wide"]{grid-column:span 2}
+  .p-item[size="tall"]{grid-row:span 1;aspect-ratio:1/1}
+  #lb-prev{left:6px}#lb-next{right:6px}
+}
+</style>
+</head>
+<body>
+
+<div id="petal-canvas"></div>
+
+<!-- ══ PAGE 1 ══ -->
+<div id="page1" onclick="beginCountdown()">
+  <span class="deco" style="top:8%;left:6%;font-size:22px;animation-duration:3.1s">🌹</span>
+  <span class="deco" style="top:12%;right:8%;font-size:20px;animation-duration:4s;animation-delay:.6s">🌸</span>
+  <span class="deco" style="bottom:15%;left:10%;font-size:24px;animation-duration:3.6s;animation-delay:1s">💐</span>
+  <span class="deco" style="bottom:10%;right:7%;font-size:20px;animation-duration:4.2s;animation-delay:.3s">🌷</span>
+  <span class="deco" style="top:42%;left:3%;font-size:18px;animation-duration:3.8s;animation-delay:.8s">🌺</span>
+  <span class="deco" style="top:42%;right:3%;font-size:18px;animation-duration:3.3s;animation-delay:.4s">💮</span>
+  <div class="env-wrap">
+    <div class="env-flap"></div>
+    <div class="env-body"></div>
+    <div class="env-flap-btm"></div>
+    <div class="env-heart">💌</div>
+  </div>
+  <p class="tap-txt">✦ &nbsp; tap to open &nbsp; ✦</p>
+</div>
+
+<!-- ══ COUNTDOWN ══ -->
+<div id="countdown"><div id="count-num">3</div></div>
+
+<!-- ══ REVEAL ══ -->
+<div id="reveal">
+  <p class="rv rv-sub">A letter sealed with love,</p>
+  <p class="rv rv-main" style="animation-delay:.55s">This is from<br>your son, Keshika 💌</p>
+  <p class="rv rv-name" style="animation-delay:1.25s">— For the woman who is my whole world, Amma —</p>
+  <button class="rv-btn" onclick="openPage2()">Open your gift →</button>
+</div>
+
+<!-- ══ PAGE 2 ══ -->
+<div id="page2">
+
+  <section class="hero">
+    <div class="music-pill"><span class="note">♫</span><span id="music-status">A melody plays for you, Amma</span></div>
+    <p class="hero-eyebrow">✦ &nbsp; with all of my love &nbsp; ✦</p>
+    <h1 class="hero-name">Amma</h1>
+    <p class="hero-tagline">You are every soft morning, every safe place,<br>every reason I smile without knowing why.</p>
+    <div class="hdiv"><div class="hline"></div><span style="font-size:20px">🌹</span><div class="hline"></div></div>
+    <p style="font-family:'Josefin Sans',sans-serif;font-weight:200;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--muted)">Happy Mother's Day &nbsp;✦&nbsp; From Keshika</p>
+  </section>
+
+  <section class="gallery-section sr">
+    <p class="sec-label">✦ &nbsp; our memories &nbsp; ✦</p>
+    <h2 class="sec-title">Us, Together</h2>
+    
+
+    <!--
+    ════════════════════════════════════════════════════
+      HOW TO RESIZE EACH PHOTO — edit size="..." below
+      size="normal"  regular square tile  (default)
+      size="wide"    spans 2 columns      (landscape)
+      size="tall"    spans 2 rows         (portrait)
+
+      HOW TO ADD PHOTOS — put these files in the same
+      folder as amma_love.html:
+      photo1.jpg  photo2.jpg  photo3.jpg  photo4.jpg
+      photo5.jpg  photo6.jpg  photo7.jpg  photo8.jpg
+      photo9.jpg  photo10.jpg
+    ════════════════════════════════════════════════════
+    -->
+
+    <div class="photo-grid">
+
+      <div class="p-item" size="tall" data-src="k1.jpeg" data-cap="Us 🌸" onclick="openLB(this)">
+        <img src="k1.jpeg" alt="Photo 1" onerror="this.style.display='none'">
+        <div class="p-ov"><span class="p-cap">Us 🌸</span></div>
+      </div>
+
+      <div class="p-item" size="tall" data-src="k2.jpeg" data-cap="My Amma 💕" onclick="openLB(this)">
+        <img src="k2.jpeg" alt="Photo 2" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">My Amma 💕</span></div>
+      </div>
+
+      <div class="p-item" size="tall" data-src="k3.jpeg" data-cap="Always together 🌷" onclick="openLB(this)">
+        <img src="k3.jpeg" alt="Photo 3" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">Always together 🌷</span></div>
+      </div>
+
+      <div class="p-item" size="normal" data-src="k4.jpeg" data-cap="My favourite person ❤️" onclick="openLB(this)">
+        <img src="k4.jpeg" alt="Photo 4" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">My favourite person ❤️</span></div>
+      </div>
+
+      <div class="p-item" size="wide" data-src="k5.jpeg" data-cap="Every moment with you 🌺" onclick="openLB(this)">
+        <img src="k5.jpeg" alt="Photo 5" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">Every moment with you 🌺</span></div>
+      </div>
+
+      <div class="p-item" size="normal" data-src="k6.jpeg" data-cap="Our best days 💐" onclick="openLB(this)">
+        <img src="k6.jpeg" alt="Photo 6" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">Our best days 💐</span></div>
+      </div>
+
+      <div class="p-item" size="tall" data-src="k7.jpeg" data-cap="Your smile 🌸" onclick="openLB(this)">
+        <img src="k7.jpeg" alt="Photo 7" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">Your smile 🌸</span></div>
+      </div>
+
+      <div class="p-item" size="tall" data-src="k8.jpeg" data-cap="My safe place 💗" onclick="openLB(this)">
+        <img src="k8.jpeg" alt="Photo 8" onerror="this.style.display='none'">
+       
+        <div class="p-ov"><span class="p-cap">My safe place 💗</span></div>
+      </div>
+
+      <div class="p-item" size="wide" data-src="k9.jpeg" data-cap="Unconditional love 🌹" onclick="openLB(this)">
+        <img src="k9.jpeg" alt="Photo 9" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">Unconditional love 🌹</span></div>
+      </div>
+
+      <div class="p-item" size="tall" data-src="k10.jpeg" data-cap="Forever my Amma 💕" onclick="openLB(this)">
+        <img src="k10.jpeg" alt="Photo 10" onerror="this.style.display='none'">
+        
+        <div class="p-ov"><span class="p-cap">Forever my Amma 💕</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="msg-section sr">
+    <p class="sec-label">✦ &nbsp; from my heart &nbsp; ✦</p>
+    <h2 class="sec-title" style="margin-bottom:40px">Words for You, Amma</h2>
+    <p class="msg-quote">
+      Through every struggle we faced, Mom, you never let go. Even when we had nothing, you gave everything so I could dream. All I want is to see you happy, because you are my strength, my guide, and the greatest gift of all
+    </p>
+    <div style="margin-top:20px">
+      <p class="sign-line">with all my heart,</p>
+      <p class="sign-name">Keshika</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="f-flowers">💐🌹💐</span>
+    <p class="f-words">I love you, Amma.</p>
+    <p class="f-sub">Always &amp; forever &nbsp;✦&nbsp; Your son, Keshika</p>
+  </footer>
+
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div id="lightbox" onclick="lbBgClose(event)">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <button class="lb-nav" id="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img id="lb-img" src="" alt="">
+  <div id="lb-ph"><span>📷</span><span id="lb-ph-txt">Add your photo to the folder</span></div>
+  <button class="lb-nav" id="lb-next" onclick="lbNav(1)">›</button>
+  <div id="lb-cap"></div>
+</div>
+
+<!-- ══ YOUR SONG ══ -->
+<audio id="audio" loop preload="auto">
+  <source src="Amma Song - Lyric Video KANAM  Sharwanand, Ritu Varma  Jakes Bejoy  Sid Sriram - Dream Warrior Pictures.mp3" type="audio/mpeg">
+</audio>
+
+<button id="mBtn" onclick="toggleMusic()">♫</button>
+
+<script>
+// ── PETALS & HEARTS ──
+const layer=document.getElementById('petal-canvas');
+['🌸','🌷','🌺','💮','🌹'].forEach(p=>{
+  for(let j=0;j<4;j++){
+    const el=document.createElement('span');
+    el.className='petal';el.textContent=p;
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${13+Math.random()*13}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s`;
+    layer.appendChild(el);
+  }
+});
+['❤️','💕','💗','💖'].forEach(h=>{
+  for(let j=0;j<4;j++){
+    const el=document.createElement('span');
+    el.className='heart-float';el.textContent=h;
+    el.style.cssText=`left:${Math.random()*100}%;font-size:${11+Math.random()*11}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;
+    layer.appendChild(el);
+  }
+});
+
+// ── AUDIO ──
+const audio=document.getElementById('audio');
+let musicStarted=false;
+
+function startMusic(){
+  audio.volume=0;
+  const p=audio.play();
+  if(p!==undefined){
+    p.then(()=>{
+      musicStarted=true;
+      fadeIn();
+      document.getElementById('mBtn').classList.add('on');
+    }).catch(()=>{});
+  }
+}
+function fadeIn(){
+  let v=0;
+  const t=setInterval(()=>{v=Math.min(v+0.025,0.85);audio.volume=v;if(v>=0.85)clearInterval(t);},80);
+}
+function toggleMusic(){
+  const btn=document.getElementById('mBtn');
+  const st=document.getElementById('music-status');
+  if(!audio.paused){
+    audio.pause();
+    btn.textContent='🔇';btn.classList.remove('on');
+    if(st)st.textContent='Music paused';
+  } else {
+    audio.play();
+    btn.textContent='♫';btn.classList.add('on');
+    if(st)st.textContent='A melody plays for you, Amma';
+  }
+}
+
+// ── COUNTDOWN ──
+function beginCountdown(){
+  document.getElementById('page1').style.display='none';
+  document.getElementById('countdown').style.display='flex';
+  startMusic();
+  const el=document.getElementById('count-num');
+  let n=3; el.textContent=n;
+  function tick(){
+    el.classList.add('cnt-out');
+    setTimeout(()=>{
+      n--;
+      if(n>0){
+        el.classList.remove('cnt-out');
+        void el.offsetWidth;
+        el.style.animation='none';void el.offsetWidth;el.style.animation='';
+        el.textContent=n;setTimeout(tick,900);
+      } else showReveal();
+    },350);
+  }
+  setTimeout(tick,900);
+}
+function showReveal(){
+  document.getElementById('countdown').style.display='none';
+  document.getElementById('reveal').style.display='flex';
+}
+function openPage2(){
+  document.getElementById('reveal').style.display='none';
+  document.getElementById('page2').classList.add('show');
+  const btn=document.getElementById('mBtn');
+  btn.style.display='flex';
+  if(!audio.paused)btn.classList.add('on');
+  setTimeout(initScroll,300);
+}
+
+// ── SCROLL REVEAL ──
+function initScroll(){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1});
+  document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+}
+
+// ── LIGHTBOX ──
+let curIdx=0;
+function getItems(){return Array.from(document.querySelectorAll('.photo-grid .p-item'));}
+
+function openLB(el){
+  const items=getItems();
+  curIdx=items.indexOf(el);
+  showLB(curIdx);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function showLB(idx){
+  const item=getItems()[idx];
+  const src=item.dataset.src;
+  const cap=item.dataset.cap||'';
+  const img=document.getElementById('lb-img');
+  const ph=document.getElementById('lb-ph');
+
+  // hide both first
+  img.classList.remove('show');
+  ph.classList.remove('show');
+
+  document.getElementById('lb-cap').textContent=cap+'  —  '+(idx+1)+' / 10';
+
+  const test=new Image();
+  test.onload=()=>{
+    img.src=src;
+    img.classList.add('show');
+  };
+  test.onerror=()=>{
+    document.getElementById('lb-ph-txt').textContent='Add '+src+' to the same folder as this HTML file';
+    ph.classList.add('show');
+  };
+  test.src=src+'?t='+Date.now(); // bust cache to force re-check
+}
+
+function closeLB(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbBgClose(e){if(e.target===document.getElementById('lightbox'))closeLB();}
+function lbNav(dir){
+  curIdx=(curIdx+dir+10)%10;
+  showLB(curIdx);
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+  if(e.key==='Escape')closeLB();
+});
+</script>
+</body>
+</html>
